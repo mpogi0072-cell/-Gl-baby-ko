@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I LOVE YOU BABY KO ♡</title>
+
+<style>
+:root {
+  --ink: #a83f50;
+  --rose: #c94b5b;
+  --paper: #f5eee4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #211b2b;
+  font-family: Georgia, serif;
+}
+
+.stage {
+  width: min(100%, 900px);
+  min-height: min(720px, 88vh);
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 22px 70px #0008;
+  background: var(--paper);
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  min-height: min(720px, 88vh);
+  padding: 48px 22px;
+  position: relative;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+  animation: fadeIn .65s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PAPER TEXTURE */
+
+.paper {
+  background-color: #f5eee4;
+  background-image:
+    radial-gradient(ellipse at 15% 20%, #fff9, transparent 42%),
+    radial-gradient(ellipse at 80% 75%, #d9c8b2aa, transparent 48%),
+    repeating-linear-gradient(
+      7deg, #8e75500a 0 1px, transparent 1px 5px
+    ),
+    repeating-linear-gradient(
+      93deg, #fff3 0 1px, transparent 1px 7px
+    );
+}
+
+/* PURPLE WELCOME BACKGROUND */
+
+#welcome {
+  background-color: #b9a0d8;
+  background-image:
+    radial-gradient(ellipse at 20% 15%, #eadfff88, transparent 40%),
+    radial-gradient(ellipse at 85% 85%, #8060ad44, transparent 45%),
+    repeating-linear-gradient(
+      8deg, #fff1 0 1px, transparent 1px 6px
+    );
+}
+
+/* TEXT */
+
+h1 {
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 12px 0 20px;
+  font-style: italic;
+}
+
+.sub {
+  color: #8e4d58;
+  font-size: 1.1rem;
+  margin: 0 0 18px;
+}
+
+/* CHARACTER */
+
+.character {
+  width: min(250px, 58vw);
+  height: auto;
+  filter: drop-shadow(0 8px 5px #6d4a6b22);
+}
+
+/* Gentle wobbling animation */
+
+#welcome .character {
+  transform-origin: 50% 82%;
+  animation: softWobble 3.8s ease-in-out infinite;
+}
+
+@keyframes softWobble {
+  0%, 100% {
+    transform: rotate(0) translateY(0);
+  }
+
+  20% {
+    transform: rotate(-1.4deg) translateY(-2px);
+  }
+
+  42% {
+    transform: rotate(1.2deg) translateY(0);
+  }
+
+  64% {
+    transform: rotate(-0.7deg) translateY(-1px);
+  }
+
+  82% {
+    transform: rotate(.5deg) translateY(0);
+  }
+}
+
+/* Natural blinking */
+
+#welcome .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.2s infinite;
+}
+
+@keyframes blink {
+  0%, 46%, 50%, 100% {
+    transform: scaleY(1);
+  }
+
+  48% {
+    transform: scaleY(.12);
+  }
+}
+
+/* Subtle laughing mouth */
+
+#welcome .mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentleGiggle 2.8s ease-in-out infinite;
+}
+
+@keyframes gentleGiggle {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  35%, 55% {
+    transform: scale(1.12, .88);
+  }
+}
+
+/* BUTTONS */
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  background: #c94b5b;
+  color: white;
+  font: bold 1rem Georgia, serif;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #913746;
+  transition: transform .15s, filter .15s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #913746;
+}
+
+.round {
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  font-size: 1.35rem;
+}
+
+.back {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: #a94b5a;
+  padding: 9px 15px;
+  font-size: .9rem;
+  box-shadow: none;
+}
+
+/* FLOWERS */
+
+.flower-art {
+  width: min(430px, 86vw);
+  height: auto;
+  margin: 4px 0 12px;
+}
+
+/* LOVE LETTER */
+
+.letter {
+  width: min(690px, 100%);
+  text-align: left;
+  color: #80515a;
+  line-height: 1.85;
+  font-size: clamp(1rem, 2.1vw, 1.13rem);
+  white-space: pre-wrap;
+}
+
+.letter-title {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  margin: 0 0 22px;
+  color: #b34d60;
+}
+
+/* TYPEWRITER */
+
+#typed-letter {
+  min-height: 180px;
+}
+
+#typed-letter::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -.12em;
+  background: #b34d60;
+  animation: caret .8s steps(1) infinite;
+}
+
+#typed-letter.done::after {
+  display: none;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 520px) {
+  body {
+    padding: 0;
+    background: var(--paper);
+  }
+
+  .stage {
+    min-height: 100vh;
+    border-radius: 0;
+  }
+
+  .screen {
+    min-height: 100vh;
+    padding: 58px 20px 32px;
+  }
+
+  .letter {
+    line-height: 1.7;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="stage">
+
+<!-- SCREEN 1: WELCOME -->
+
+<section class="screen active" id="welcome">
+
+<svg class="character" viewBox="0 0 260 230"
+     role="img" aria-label="Cute cartoon character">
+
+  <g fill="#fff" stroke="#d88c9a"
+     stroke-width="3" stroke-linejoin="round">
+
+    <path d="M55 77 Q33 40 64 34 Q87 33 91 64
+    Q118 43 132 65 Q142 39 169 45
+    Q192 53 176 83 Q209 95 204 143
+    Q198 193 132 197 Q62 200 48 157
+    Q34 113 55 77Z"/>
+
+    <path d="M62 55 Q31 18 19 43 Q16 65 56 75Z"
+    fill="#f4a7bb"/>
+
+    <path d="M64 55 Q78 17 94 31 Q104 51 68 75Z"
+    fill="#f4a7bb"/>
+
+    <path d="M160 60 Q151 25 174 26
+    Q196 34 169 75Z" fill="#f4a7bb"/>
+
+    <path d="M164 60 Q195 34 207 53
+    Q208 75 170 78Z" fill="#f4a7bb"/>
+
+  </g>
+
+  <g class="eye" fill="#583e4b">
+    <ellipse cx="91" cy="119" rx="5" ry="8"/>
+    <ellipse cx="160" cy="119" rx="5" ry="8"/>
+  </g>
+
+  <path class="mouth"
+    d="M119 137 Q126 146 135 137"
+    fill="none"
+    stroke="#bd6475"
+    stroke-width="4"
+    stroke-linecap="round"/>
+
+  <g fill="#f3a1b0">
+    <ellipse cx="76" cy="137" rx="12" ry="7"/>
+    <ellipse cx="176" cy="137" rx="12" ry="7"/>
+  </g>
+
+  <g fill="#f6d9e1">
+    <path d="M37 100l7 12 13-2-9 9 3 13-12-7-11 7 3-13-9-9 13 2z"/>
+    <path d="M207 160l5 8 9-1-7 6 2 9-8-5-8 5 2-9-7-6 9 1z"/>
+  </g>
+
+</svg>
+
+<h1>HAIII LABLAB BEBI!</h1>
+
+<p class="sub">Can u please open it? pretty pwease? ♡</p>
+
+<div class="buttons">
+  <button onclick="show('flowers')">OKAY ♡</button>
+  <button onclick="show('please')">NOP</button>
+</div>
+
+</section>
+
+
+<!-- SCREEN 2: AW PLEASE -->
+
+<section class="screen paper" id="please">
+
+<button class="back" onclick="show('welcome')">
+  ← Back
+</button>
+
+<svg class="character" viewBox="0 0 240 210">
+
+  <path d="M49 73 Q45 35 83 38
+  Q103 17 124 39 Q161 24 180 55
+  Q207 93 188 151 Q169 188 112 184
+  Q48 184 43 132 Q38 98 49 73Z"
+  fill="#fff" stroke="#d99aa1" stroke-width="3"/>
+
+  <path d="M91 108q-12-15-22 0
+  M171 108q-12-15-22 0"
+  fill="none" stroke="#634b52"
+  stroke-width="4" stroke-linecap="round"/>
+
+  <ellipse cx="82" cy="130" rx="12" ry="7"
+  fill="#f1a5b1"/>
+
+  <ellipse cx="163" cy="130" rx="12" ry="7"
+  fill="#f1a5b1"/>
+
+  <path d="M111 139q10-10 20 0"
+  fill="none" stroke="#b45c6d" stroke-width="3"/>
+
+  <path d="M45 78q-22-24-31-3q-2 18 32 29
+  M185 76q22-24 31-3q2 18-32 29"
+  fill="#f6b6c6" stroke="#d99aa1" stroke-width="3"/>
+
+</svg>
+
+<h1>Ngiii, babylablab pwease? just try lang? </h1>
+
+<p class="sub">Open na pwease? lovelove?</p>
+
+<button class="round" onclick="show('welcome')">
+  ↶
+</button>
+
+</section>
+
+
+<!-- SCREEN 3: FLOWERS -->
+
+<section class="screen paper" id="flowers">
+
+<button class="back" onclick="show('welcome')">
+  ← Back
+</button>
+
+<h1>HIHIHI Flowers for you baby</h1>
+
+<svg class="flower-art" viewBox="0 0 440 390">
+
+<defs>
+  <g id="rose">
+
+    <path d="M0 0 C-18-20-35-7-24 10
+    C-38 25-15 39 0 25
+    C17 42 37 20 22 7
+    C35-13 13-27 0-12Z"
+    fill="#d94d59" stroke="#a62d3d" stroke-width="2"/>
+
+    <path d="M0-10 C-14-24-24-4-9 1
+    C-20 13-3 22 6 9
+    C20 0 8-15 0-10Z"
+    fill="#ef8990"/>
+
+    <path d="M0 25Q-2 78 0 145"
+    stroke="#547d4d" stroke-width="6" fill="none"/>
+
+    <path d="M0 77Q-36 48-43 75Q-26 99 0 83
+    Q30 51 43 73Q32 101 0 88"
+    fill="#638e59" stroke="#456d45" stroke-width="2"/>
+
+  </g>
+</defs>
+
+<g transform="translate(220 20) scale(.95)">
+  <use href="#rose"/>
+</g>
+
+<g transform="translate(145 86) scale(.78) rotate(-22)">
+  <use href="#rose"/>
+</g>
+
+<g transform="translate(294 82) scale(.8) rotate(22)">
+  <use href="#rose"/>
+</g>
+
+<path d="M143 235 Q220 255 297 235
+L282 350 Q220 382 158 350Z"
+fill="#c90019" stroke="#970018" stroke-width="5"/>
+
+<ellipse cx="220" cy="238" rx="78" ry="17"
+fill="#e11d32" stroke="#970018" stroke-width="4"/>
+
+<path d="M167 280Q220 301 273 280"
+fill="none" stroke="#f36a70" stroke-width="5" opacity=".65"/>
+
+<path d="M183 325Q220 340 257 325"
+fill="none" stroke="#f36a70" stroke-width="4" opacity=".5"/>
+
+<text x="220" y="311" text-anchor="middle"
+fill="#fff0e8" font-size="19"
+font-family="Georgia" font-style="italic">
+for you
+</text>
+
+</svg>
+
+<p class="sub">Read please, love kita so much♡</p>
+
+<button onclick="show('letter')">
+  Open your letter ♡
+</button>
+
+</section>
+
+
+<!-- SCREEN 4: LOVE LETTER -->
+
+<section class="screen paper" id="letter">
+
+<button class="back" onclick="show('flowers')">
+  ← Back
+</button>
+
+<div class="letter">
+
+<h2 class="letter-title"></h2>
+
+<p id="typed-letter" aria-live="polite"></p>
+
+</div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* ==========================================
+   PERSONALIZE YOUR LOVE LETTER HERE
+   ==========================================
+
+   Change the heading and message below.
+
+   Use backticks (`) around your message.
+   Keep the line breaks to create paragraphs.
+
+   typingSpeed:
+   25 = Fast
+   38 = Normal
+   55 = Slow
+   75 = Very slow
+
+========================================== */
+
+const LETTER_SETTINGS = {
+
+  heading: "Goodluck Tmr Baby :))",
+
+  message: `Hai my baby,
+
+Hai, Helo, paulit ulit na hai helo at paulit ulit na messages before ka magtake ng exams. Its been a while since I did this, Its been a while since I created a website para sayo babi. I dunno, I js remembered na sinabi mo sakin "its been a while na rin since u sent me something like this". Supposedly last time bibigyan kita, hindi ko na natapos at hindi ko na alam kung pano tatapusin kasi that was very very complicated script. I tried though, kaso hindi ko na natapos, nistop ko nalang and ayun ndi ko na nga natapos.
+
+But anyways, I am here writing this message for u. Since bukas ay term exam nanaman, gusto ko lang sabihin sayo na goodluck, galingan, at magtiwala sa sarili. I know this past few weeks or days has been difficult for you, I know that this past few days we are not fine, you are not fine, and you've been facing a lot of problems. Pero let me just remind you, that no matter what happens, kahit magaway pa tayo magdamag at buong araw sayo at sayo pa rin ako uuwi, at pwede kapa rin magpahinga sakin. I will hug you the same way I always do, please try to focus tomorrow baby. Galingan mo, alam kong kaya mo yan, at kung hindi na po ay magpahinga na, just pause and rest but never stop from doing it. Galingan mo po bukas sa exam, review ikaw, sabi mo babawi kapa dba babi? Ibawi mo po, pero do not forget that whatever the result will be in the term exam, always and always remember that for as long as you did your best that is enough. Gawin mo at ibuhos mo lahat ng kaya mo, I would understand if u will have disappointment kung mababa man (feeling ko ndi yan eh, ikaw bababa? wehh) pero do not blame urself at do not be discouraged by it. Always and always use those low scores (low score pala ung 55/60) as a motivation to keep on learning pa okeiii?
+
+Galingan bukas babi, wag muna ang problema mapaguusapan at mababalikan yan pagkatapos ng examination. I trust you, so please trust yourself, do your best and trust God. Okay? Pray before mag start ang exam, pray after ng exam at before ka magsleep. I know you can do it, whatever the result would be it will always be fine. Love na love kita, sobra. Mahal na mahal na mahal na mahal na mahal kita baby ko. I LOVE YOU LOVELOVE, BEBI, BABYLOVE, BABY, BABI, BEBE, BABI :)) Goodluck tmr. I am wishing u the best :))
+
+Love,
+Ur baby pogi ⏾`,
+
+  typingSpeed: 38
+
+};
+
+
+/* ==========================================
+   LETTER CONFIGURATION
+========================================== */
+
+const letterHeading = document.querySelector('.letter-title');
+const typedLetter = document.getElementById('typed-letter');
+
+letterHeading.textContent = LETTER_SETTINGS.heading;
+
+let typingTimer = null;
+let typingRun = 0;
+
+
+/* ==========================================
+   TYPEWRITER EFFECT
+========================================== */
+
+function typeLetter() {
+
+  typingRun++;
+
+  const thisRun = typingRun;
+
+  if (typingTimer) {
+    clearTimeout(typingTimer);
+  }
+
+  const message = LETTER_SETTINGS.message;
+
+  typedLetter.textContent = '';
+  typedLetter.classList.remove('done');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typedLetter.textContent = message;
+    typedLetter.classList.add('done');
+    return;
+  }
+
+  let index = 0;
+
+  function writeNext() {
+
+    if (thisRun !== typingRun) return;
+
+    if (index < message.length) {
+
+      typedLetter.textContent += message.charAt(index);
+
+      index++;
+
+      typingTimer = setTimeout(
+        writeNext,
+        LETTER_SETTINGS.typingSpeed
+      );
+
+    } else {
+
+      typedLetter.classList.add('done');
+
+    }
+
+  }
+
+  writeNext();
+
+}
+
+
+/* ==========================================
+   SCREEN TRANSITIONS
+========================================== */
+
+function show(id) {
+
+  const current = document.querySelector('.screen.active');
+  const next = document.getElementById(id);
+
+  if (!next) return;
+
+  if (current === next) {
+
+    if (id === 'letter') {
+      typeLetter();
+    }
+
+    return;
+  }
+
+  if (current) {
+
+    current.style.transition =
+      'opacity .28s ease, transform .28s ease';
+
+    current.style.opacity = '0';
+
+    current.style.transform = 'translateY(-6px)';
+
+  }
+
+  setTimeout(() => {
+
+    document.querySelectorAll('.screen').forEach(screen => {
+
+      screen.classList.remove('active');
+
+      screen.style.opacity = '';
+      screen.style.transform = '';
+      screen.style.transition = '';
+
+    });
+
+    next.classList.add('active');
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+
+    if (id === 'letter') {
+      typeLetter();
+    }
+
+  }, current ? 280 : 0);
+
+}
+
+</script>
+
+</body>
+</html>
